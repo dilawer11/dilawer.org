@@ -7,14 +7,14 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const navLinks = [
   { href: "/#focus", label: "Focus", sectionId: "focus" },
-  { href: "/#experience", label: "Experience", sectionId: "experience" },
-  { href: "/#projects", label: "Projects", sectionId: "projects", pathPrefix: "/projects" },
   {
     href: "/publications/",
     label: "Publications",
     sectionId: "publications",
     pathPrefix: "/publications",
   },
+  { href: "/#experience", label: "Experience", sectionId: "experience" },
+  { href: "/#projects", label: "Projects", sectionId: "projects", pathPrefix: "/projects" },
   { href: "/#contact", label: "Contact", sectionId: "contact" },
 ];
 

@@ -29,6 +29,12 @@ export function PublicationMeta({ entry }: PublicationMetaProps): JSX.Element {
           {part}
         </span>
       ))}
+      {entry.isFirstAuthor ? <span className="author-badge">First author</span> : null}
+      {entry.award ? (
+        <span className="author-badge award-badge">
+          {entry.award.url ? <a href={entry.award.url}>{entry.award.title}</a> : entry.award.title}
+        </span>
+      ) : null}
     </p>
   );
 }

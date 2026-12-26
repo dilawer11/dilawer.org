@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EntryDetail } from "@/components/entry-detail";
-import { getProjectBySlug, getProjects } from "@/lib/content";
+import { getProjectBySlug, getProjects, getPublicationsForProject } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-  };
+    path: `/projects/${slug}/`,
+    type: "article",
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -37,6 +40,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   return (
-    <EntryDetail entry={project} backHref="/projects/" backLabel="All projects" />
+    <EntryDetail
+      entry={project}
+      backHref="/projects/"
+      backLabel="All projects"
+      relatedEntries={await getPublicationsForProject(project)}
+    />
   );
 }

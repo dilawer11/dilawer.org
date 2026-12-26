@@ -47,12 +47,12 @@ social:
   - icon: twitter
     icon_pack: fab
     link: https://twitter.com/DilawerAhmed11
-  - icon: instagram
-    icon_pack: fab
-    link: https://instagram.com/dilawer11
   - icon: graduation-cap # Alternatively, use `google-scholar` icon from `ai` icon pack
     icon_pack: fas
     link: https://scholar.google.com/citations?user=XlmRhPoAAAAJ
+  - icon: dblp
+    icon_pack: ai
+    link: https://dblp.org/pid/294/3240.html
   - icon: github
     icon_pack: fab
     link: https://github.com/dilawer11

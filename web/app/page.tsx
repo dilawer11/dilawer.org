@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import type { Metadata } from "next";
 import Link from "next/link";
 import { EntryCard } from "@/components/entry-card";
 import { ExperienceLogo } from "@/components/experience-logo";
@@ -10,9 +11,23 @@ import {
   getProjects,
   getPublications,
 } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+
+const homeMetadata = pageMetadata({
+  title: "Dilawer Ahmed · Software Engineer & Security and Privacy Researcher",
+  description:
+    "Dilawer Ahmed is a software engineer at Microsoft AI with a PhD in Computer Science. He researches encrypted-traffic fingerprinting of IoT devices and voice assistants, and defenses against it.",
+  path: "/",
+  type: "profile",
+});
+
+export const metadata: Metadata = {
+  ...homeMetadata,
+  title: { absolute: homeMetadata.title as string },
+};
 
 export default async function Home() {
-  const { hero, focus: focusSection, experience: experienceSection, projects: projectsSection, publications: publicationsSection, contact } =
+  const { hero, impact, focus: focusSection, experience: experienceSection, projects: projectsSection, publications: publicationsSection, contact } =
     siteData.home;
   const [author, projects, publications] = await Promise.all([
     getAuthorProfile("dilawer"),
@@ -21,19 +36,9 @@ export default async function Home() {
   ]);
 
   const selectedProjects = projects.slice(0, 6);
-  const latestPublications = publications.slice(0, publicationsSection.count ?? 4);
-  const impactMetrics = [
-    {
-      value: publications.length.toString().padStart(2, "0"),
-      label: "Publications",
-    },
-    {
-      value: projects.length.toString().padStart(2, "0"),
-      label: "Projects",
-    },
-    { value: "87%", label: "Compute cost reduction" },
-    { value: "Up to 50%", label: "Pipeline recall improvement" },
-  ];
+  const selectedPublications = publications
+    .filter((publication) => publication.featured)
+    .slice(0, publicationsSection.count);
 
   return (
     <div className="page-stack">
@@ -45,18 +50,19 @@ export default async function Home() {
           <Link className="button button-primary" href={hero.ctaUrl}>
             {hero.ctaLabel}
           </Link>
-          <Link className="button button-secondary" href={hero.ctaAltUrl}>
+          <a className="button button-secondary" href={hero.ctaAltUrl}>
             {hero.ctaAltLabel}
-          </Link>
+          </a>
         </div>
       </section>
 
       <section className="impact-strip section-card" aria-label="Selected impact">
         <dl className="impact-list">
-          {impactMetrics.map((metric) => (
+          {impact.map((metric) => (
             <div className="impact-item" key={metric.label}>
               <dt>{metric.value}</dt>
               <dd>{metric.label}</dd>
+              <dd className="impact-context">{metric.context}</dd>
             </div>
           ))}
         </dl>
@@ -108,6 +114,20 @@ export default async function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="section-card" id="publications">
+        <div className="section-heading section-heading-inline">
+          <div>
+            <p className="eyebrow">Research</p>
+            <h2>{publicationsSection.title}</h2>
+            <p className="section-copy">{publicationsSection.subtitle}</p>
+          </div>
+          <Link className="button button-secondary section-link" href="/publications/">
+            Browse all publications
+          </Link>
+        </div>
+        <PublicationList entries={selectedPublications} showSummary={false} />
       </section>
 
       <section className="section-card" id="experience">
@@ -171,20 +191,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section-card" id="publications">
-        <div className="section-heading section-heading-inline">
-          <div>
-            <p className="eyebrow">Research</p>
-            <h2>{publicationsSection.title}</h2>
-            <p className="section-copy">{publicationsSection.subtitle}</p>
-          </div>
-          <Link className="button button-secondary section-link" href="/publications/">
-            Browse all publications
-          </Link>
-        </div>
-        <PublicationList entries={latestPublications} showSummary={false} />
-      </section>
-
       <section className="section-card" id="contact">
         <div className="section-heading">
           <p className="eyebrow">Connect</p>
@@ -194,7 +200,11 @@ export default async function Home() {
         <div className="contact-grid">
           <div className="copy-card info-card">
             <p className="eyebrow">Email</p>
-            <p>{contact.email}</p>
+            <p>
+              <a className="contact-link" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+            </p>
           </div>
           <div className="copy-card info-card">
             <p className="eyebrow">Location</p>

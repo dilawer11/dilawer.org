@@ -38,10 +38,7 @@ abstract: >-
   automatically flagging potential ad violations and demonstrates how fine-tuned
   LLMs can support policy enforcement on voice platforms.
 summary: >-
-  With the rapid adoption of smart voice assistants like Amazon Alexa and the
-  potential for more growth with large language model-powered assistants, as
-  well as the introduction of “advertising ID” within Alexa, it is inevitable
-  that advertisements (ads) will become prevalent on...
+  The first large-scale analysis of advertising on Alexa. Across 45,477 skills, 13.58% include ads or promotional content, and our fine-tuned LLM pipeline flags about 29% of those ads as possible policy violations. Amazon awarded a bug bounty for the findings.
 topic: Voice Assistants
 tags:
   - IoT
@@ -49,7 +46,7 @@ tags:
   - Privacy
   - Voice Assistant
 categories: []
-featured: false
+featured: true
 url_pdf: 'https://ieeexplore.ieee.org/abstract/document/11023310'
 url_code: ''
 url_dataset: ''

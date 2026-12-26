@@ -35,6 +35,13 @@ export function SocialIcon({ name }: SocialIconProps): JSX.Element {
           <path d="M21.25 10v5.25" />
         </svg>
       );
+    case "dblp":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M5 4.75h3.5v14.5H5zM10.25 4.75h3.5v14.5h-3.5z" />
+          <path d="m15.6 5.6 3.3-.9 3.1 13.7-3.3.9z" />
+        </svg>
+      );
     case "github":
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

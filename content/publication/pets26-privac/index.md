@@ -6,11 +6,11 @@ authors:
   - Ahsan Zafar
   - Anupam Das
 date: '2026-01-01'
-doi: 10.56553/popets-2026-0003oa
+doi: 10.56553/popets-2026-0003
 publishDate: '2026-01-01'
 publication_types:
   - '2'
-publication: In *2026 Privacy Enhancing Technologies Symposium*
+publication: In *Proceedings on Privacy Enhancing Technologies*
 publication_short: In *PETS '26*
 abstract: >-
   Voice assistants have become ubiquitous, yet they remain vulnerable to network
@@ -30,8 +30,7 @@ abstract: >-
   demonstrate that our proposed defense effectively mitigates fingerprinting
   attacks while maintaining low overhead and preserving the user experience.
 summary: >-
-  Voice assistants have become ubiquitous, yet they remain vulnerable to network
-  traffic fingerprinting attacks that can expose sensitive user information.
+  PriVA-C is a traffic-fingerprinting defense built specifically for voice assistants. It cuts attacker accuracy from 89% to 13% with low overhead, and we tested it with a working prototype built on the Alexa SDK.
 topic: Voice Assistants
 tags:
   - IoT
@@ -40,6 +39,8 @@ tags:
   - Voice Assistant
 categories: []
 featured: true
+award: 'Runner-up, Andreas Pfitzmann Best Student Paper Award'
+award_url: 'https://petsymposium.org/student-paper-award.php'
 url_pdf: publication/pets26-privac/PriVA-C.pdf
 url_code: 'https://github.com/dilawer11/priva-c'
 url_dataset: ''

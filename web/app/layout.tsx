@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { siteName, siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 const sans = Manrope({
@@ -18,12 +19,11 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Dilawer Ahmed",
-    template: "%s · Dilawer Ahmed",
+    default: siteName,
+    template: `%s · ${siteName}`,
   },
-  description:
-    "Security, privacy, and systems research — publications and projects by Dilawer Ahmed.",
 };
 
 export default function RootLayout({

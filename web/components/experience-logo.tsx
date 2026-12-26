@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { JSX } from "react";
+import { SocialIcon } from "@/components/social-icon";
 
 type ExperienceLogoProps = {
   company: string;
@@ -18,6 +19,10 @@ export function ExperienceLogo({ company }: ExperienceLogoProps): JSX.Element {
         className="experience-logo-image"
       />
     );
+  }
+
+  if (company === "North Carolina State University") {
+    return <SocialIcon name="graduation-cap" />;
   }
 
   return (
@@ -40,7 +45,7 @@ function getLogoSrc(company: string): string | null {
     return "/media/icons/brands/kalpay.svg";
   }
 
-  if (company === "Technologies of People Initiative Lab") {
+  if (company === "Technology for People Initiative Lab") {
     return "/media/icons/brands/tpi.svg";
   }
 

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { CollectionPage } from "@/components/collection-page";
 import { EntryCard } from "@/components/entry-card";
 import { getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description: "Selected security, privacy, and systems projects by Dilawer Ahmed.",
-};
+  path: "/projects/",
+});
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

@@ -44,12 +44,7 @@ abstract: >-
   EasyPrivacy filtering rules by default and advocate for a better vetting
   process.
 summary: >-
-  In this paper we collect historical updates made to Adblock Plus’s exception
-  list and real-world web traffic by visiting the top 10k websites listed by
-  Tranco. Using such data we analyze not only how the exception list has evolved
-  over the years in terms of both contents unblocked and partners/entities
-  enrolled into the Acceptable Ads initiative, but also the privacy implications
-  of enabling the exception list by default
+  Adblock Plus allows some ads by default through its Acceptable Ads exception list. We show that the list also unblocks around 80% of the Google-bound requests that EasyPrivacy would otherwise block, many of them tracking pixels.
 topic: Web Privacy
 tags:
   - Privacy

@@ -457,7 +457,9 @@ function normalizeDoi(value) {
     .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
     .replace(/^doi:\s*/i, "")
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    // Some PoPETs records carry an "oa" suffix that does not resolve at doi.org.
+    .replace(/(\/popets-\d{4}-\d{4})oa$/, "$1");
 
   return /^10\.\d{4,9}\/\S+$/i.test(normalized) ? normalized : "";
 }

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EntryDetail } from "@/components/entry-detail";
-import { getPublicationBySlug, getPublications } from "@/lib/content";
+import {
+  getProjectsForPublication,
+  getPublicationBySlug,
+  getPublications,
+} from "@/lib/content";
+import { citationTags, pageMetadata } from "@/lib/metadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -23,8 +28,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: publication.title,
-    description: publication.summary,
+    ...pageMetadata({
+      title: publication.title,
+      description: publication.summary,
+      path: `/publications/${slug}/`,
+      type: "article",
+    }),
+    other: citationTags(publication),
   };
 }
 
@@ -41,6 +51,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
       entry={publication}
       backHref="/publications/"
       backLabel="All publications"
+      relatedEntries={await getProjectsForPublication(publication)}
     />
   );
 }

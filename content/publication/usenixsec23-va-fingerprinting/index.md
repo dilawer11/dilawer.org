@@ -31,11 +31,7 @@ abstract: >-
   then utilize the subsequent traffic pattern to infer more fine-grained user
   activities with around 79% accuracy
 summary: >-
-  We show that multiple voice assistant platforms can be fingerprinting equally
-  effectively. We also show that the fingerprinting process can be performed
-  remotely mixed with traffic from other devices. Adding additional features
-  such as flow and burst based features can also increase fingerprinting
-  performance
+  A passive eavesdropper can detect when a voice assistant is activated with 99% accuracy, then infer the user's activity from encrypted traffic with around 79% accuracy. We study Google Assistant, Alexa and Siri in a realistic home network setting.
 topic: Voice Assistants
 tags:
   - IoT
@@ -44,9 +40,9 @@ tags:
   - Voice Assistant
 categories: []
 featured: true
-url_pdf: ''
+url_pdf: 'https://www.usenix.org/system/files/usenixsecurity23-ahmed-dilawer.pdf'
 url_code: 'https://github.com/dilawer11/va-fingerprinting'
-url_dataset: 'https://privacy-datahub.csc.ncsu.edu/vafingerprinting'
+url_dataset: 'https://privacy-datahub.csc.ncsu.edu/publication/ahmed-usenix-2023/'
 url_poster: ''
 url_project: ''
 url_slides: ''
@@ -60,5 +56,4 @@ openalex_id: ''
 source: dblp
 ---
 
-{{< figure src="logo.png" caption="" numbered="false" >}}
 {{< figure src="process_diagram.png" caption="The Voice Assistant fingerprint diagram" numbered="true" >}}

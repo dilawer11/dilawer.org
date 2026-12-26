@@ -7,7 +7,7 @@ authors:
   - Anupam Das
   - Fareed Zaffar
 date: '2022-03-03'
-doi: 10.2478/popets-2022-0057oa
+doi: 10.2478/popets-2022-0057
 publishDate: '2022-03-03'
 publication_types:
   - '2'
@@ -32,12 +32,7 @@ abstract: >-
   their odds of inferring additional information about unseen devices (e.g.,
   similar devices manufactured by the same company).
 summary: >-
-  We show that not only is it possible to effectively fingerprint 188 IoT
-  devices (with over 97% accuracy), but also to do so even with multiple
-  instances of the same make-and-model device. We also analyze the extent to
-  which temporal, spatial and data-collection- methodology differences impact
-  fingerprinting accuracy. Our analysis sheds light on features that are more
-  ro- bust against varying conditions
+  We fingerprint 188 IoT devices from encrypted network traffic with over 97% accuracy, and test how well the approach holds up across independent datasets, locations and time, including in an open-world setting.
 topic: IoT Privacy
 tags:
   - IoT
@@ -54,7 +49,7 @@ url_slides: ''
 url_source: 'https://dblp.org/rec/journals/popets/Ahmed0Z22.html'
 url_video: ''
 projects:
-  - iot fingerprinting
+  - iot-fingerprinting
 slides: ''
 dblp_key: journals/popets/Ahmed0Z22
 openalex_id: 'https://openalex.org/W4220973759'

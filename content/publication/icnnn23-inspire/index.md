@@ -45,7 +45,8 @@ abstract: >-
   attacks. Compared to solutions that provide comparable privacy protection,
   INSPIRE achieves relatively 1.76 times higher counting accuracy and 31.61%
   higher object detection mean average precision.
-summary: The wide spread of vehicular cameras has raised broad privacy concerns.
+summary: >-
+  INSPIRE replaces people and cars in vehicle camera footage with non-existent counterparts. It thwarts 97% of re-identification attacks while keeping the transformed video useful for object detection.
 topic: Privacy-Preserving ML
 tags: []
 categories: []

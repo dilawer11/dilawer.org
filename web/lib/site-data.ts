@@ -13,6 +13,12 @@ type SectionIntro = {
   subtitle: string;
 };
 
+type ImpactMetric = {
+  value: string;
+  label: string;
+  context: string;
+};
+
 type FocusItem = {
   eyebrow: string;
   title: string;
@@ -42,6 +48,7 @@ type ExperienceItem = {
 type SiteData = {
   home: {
     hero: HeroData;
+    impact: ImpactMetric[];
     focus: SectionIntro & {
       items: FocusItem[];
     };
@@ -61,35 +68,57 @@ export const siteData: SiteData = {
     hero: {
       title: "Security and privacy research, built for real systems.",
       bodyHtml:
-        "<p>I’m <strong>Dilawer Ahmed</strong>, a software engineer at <strong>Microsoft AI</strong> and a <strong>security and privacy researcher</strong>. I build production systems and study how real platforms expose—and can better protect—people and data.</p>",
+        "<p>I’m <strong>Dilawer Ahmed</strong>, a software engineer at <strong>Microsoft AI</strong> with a PhD focused on <strong>security and privacy</strong>. I build production systems that help AI models use the web, and I study what encrypted traffic reveals about people through their IoT devices and voice assistants, and how to defend against it.</p>",
       ctaLabel: "Explore Publications",
       ctaUrl: "/publications/",
       ctaAltLabel: "View Resume",
       ctaAltUrl: "/uploads/resume.pdf",
       ctaNote: "PhD in Computer Science · Security, Privacy, IoT, and Systems",
     },
+    impact: [
+      {
+        value: "188",
+        label: "IoT devices identified with over 97% accuracy",
+        context: "Research · PETS ’22",
+      },
+      {
+        value: "89% → 13%",
+        label: "Attacker accuracy under my voice assistant defense",
+        context: "Research · PETS ’26",
+      },
+      {
+        value: "87%",
+        label: "Less compute for ad location processing",
+        context: "Engineering · Microsoft internship",
+      },
+      {
+        value: "Up to 50%",
+        label: "Higher recall in the offline location pipeline",
+        context: "Engineering · Microsoft internship",
+      },
+    ],
     focus: {
       title: "What I work on",
       subtitle:
-        "Applied AI infrastructure, security measurement, and privacy research across voice assistants, IoT, and the web.",
+        "Applied AI systems, plus security and privacy research across voice assistants, IoT, and the web.",
       items: [
         {
           eyebrow: "Current work",
           title: "Applied AI web systems",
           bodyHtml:
-            "<p>At <strong>Microsoft AI</strong>, I build <strong>enhanced page features</strong>, <strong>web document features</strong> for grounding models, and <strong>URL normalization</strong> systems that improve <strong>resource efficiency</strong>, <strong>deduplication</strong>, and product quality.</p>",
+            "<p>At <strong>Microsoft AI</strong>, I build the web document systems that help AI models <strong>ground their answers</strong> in the open web.</p>",
         },
         {
           eyebrow: "Research",
           title: "Security, privacy, and the web",
           bodyHtml:
-            "<p>My research focuses on <strong>security</strong>, <strong>privacy</strong>, <strong>voice assistants</strong>, <strong>IoT</strong>, and <strong>web platforms</strong>, with an emphasis on making measurement and attack insights meaningful for real systems.</p>",
+            "<p>I measure what <strong>encrypted traffic</strong> gives away about <strong>IoT devices</strong> and <strong>voice assistants</strong>, and build defenses against it. I also study ad practices and policy compliance on the web and in Alexa skills.</p>",
         },
         {
           eyebrow: "Background",
           title: "Engineering with a research lens",
           bodyHtml:
-            "<p>I completed a <strong>PhD in Computer Science</strong> at <strong>NC State</strong> and earned a <strong>BS in Computer Science</strong> from <strong>LUMS</strong>, which shapes how I balance rigor, usability, and production constraints.</p>",
+            "<p>I hold a <strong>PhD in Computer Science</strong> from <strong>NC State</strong> and a <strong>BS in Computer Science</strong> from <strong>LUMS</strong>, with engineering work at Microsoft, Google and a fintech startup I co-founded.</p>",
         },
       ],
     },
@@ -99,8 +128,8 @@ export const siteData: SiteData = {
         "A mix of research programs and production systems work across voice assistants, IoT, web privacy, ads, infrastructure, and applied ML.",
     },
     publications: {
-      title: "Latest Publications",
-      subtitle: "Recent conference papers, posters, and research outputs.",
+      title: "Selected Publications",
+      subtitle: "Papers at USENIX Security, IEEE S&P, and PETS.",
       count: 4,
     },
     contact: {
@@ -130,6 +159,17 @@ export const siteData: SiteData = {
             "<p>At <strong>Microsoft AI</strong>, I build <strong>enhanced page features</strong> and <strong>web document features</strong> that improve how models ground on the open web. I also work on <strong>URL normalization</strong> and related platform capabilities that reduce duplication, improve resource efficiency, and strengthen product quality.</p>",
         },
         {
+          title: "Graduate Research Assistant",
+          company: "North Carolina State University",
+          companyUrl: "https://www.ncsu.edu",
+          location: "Raleigh, NC",
+          dateStart: "2021-01-01",
+          dateEnd: "2025-08-01",
+          dateLabel: "Jan 2021 – Aug 2025",
+          descriptionHtml:
+            "<p>I completed my PhD in the <strong>Wolfpack Security and Privacy Research (WSPR) Lab</strong>, advised by <strong>Dr. Anupam Das</strong>. I led work on fingerprinting <strong>IoT devices</strong> and <strong>voice commands</strong> from encrypted traffic, and built <strong>PriVA-C</strong>, a defense with a working prototype on the Alexa SDK that was a runner-up for the <strong>Andreas Pfitzmann Best Student Paper Award</strong> at PETS 2026. This work appeared at <strong>USENIX Security</strong> and <strong>PETS</strong>, alongside collaborations published at IEEE S&amp;P, ASIA CCS, and ICCCN.</p>",
+        },
+        {
           title: "Software Engineer Intern",
           company: "Microsoft",
           companyUrl: "https://microsoft.com",
@@ -152,7 +192,7 @@ export const siteData: SiteData = {
             "<p>At <strong>Google Cloud</strong>, I explored <strong>GPU virtualization</strong> strategies for machine learning acceleration and built a <strong>C++ performance projection tool</strong> to estimate remote GPU latency and bandwidth with lower simulator overhead. I also helped drive a <strong>protocol buffer dependency migration</strong> that reduced maintenance friction and improved internal developer workflows.</p>",
         },
         {
-          title: "CTO",
+          title: "Co-founder & CTO",
           company: "KalPay Technologies",
           companyUrl: "https://kalpayfinancials.com",
           location: "Lahore, Pakistan",
@@ -164,14 +204,14 @@ export const siteData: SiteData = {
         },
         {
           title: "Software Engineer",
-          company: "Technologies of People Initiative Lab",
+          company: "Technology for People Initiative Lab",
           companyUrl: "https://tpi.lums.edu.pk",
           location: "Lahore, Pakistan",
           dateStart: "2020-06-01",
           dateEnd: "2020-12-31",
           dateLabel: "Jun 2020 – Dec 2020",
           descriptionHtml:
-            "<p>At <strong>Technologies of People Initiative Lab</strong>, I built <strong>research prototypes</strong> and <strong>data systems</strong> for applied computing projects, translating exploratory ideas into usable systems. My work spanned <strong>full-stack implementation</strong>, experimentation, and technical support for the lab’s broader research agenda.</p>",
+            "<p>At the <strong>Technology for People Initiative Lab</strong>, I built <strong>research prototypes</strong> and <strong>data systems</strong> for applied computing projects, translating exploratory ideas into usable systems. My work spanned <strong>full-stack implementation</strong>, experimentation, and technical support for the lab’s broader research agenda.</p>",
         },
       ],
     },

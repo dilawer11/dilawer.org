@@ -12,6 +12,8 @@ const contentRoot = path.join(repoRoot, "content");
 const mediaRoot = path.join(repoRoot, "assets", "media");
 const staticRoot = path.join(repoRoot, "static");
 
+const siteAuthorSlug = "dilawer";
+
 type Frontmatter = Record<string, unknown>;
 
 export type SocialLink = {
@@ -48,6 +50,7 @@ export type ContentEntry = {
   slug: string;
   title: string;
   summary?: string;
+  abstract?: string;
   subtitle?: string;
   role?: string;
   outcome?: string;
@@ -59,6 +62,10 @@ export type ContentEntry = {
   featured: boolean;
   featuredAssetUrl?: string;
   authors: string[];
+  isFirstAuthor: boolean;
+  award?: { title: string; url?: string };
+  doi?: string;
+  bibtex?: string;
   tags: string[];
   publication?: string;
   publicationShort?: string;
@@ -100,6 +107,16 @@ export async function getProjectBySlug(slug: string) {
   return findBySlug(await getProjects(), slug);
 }
 
+export async function getProjectsForPublication(publication: ContentEntry) {
+  return (await getProjects()).filter((project) => publication.projects.includes(project.slug));
+}
+
+export async function getPublicationsForProject(project: ContentEntry) {
+  return (await getPublications()).filter((publication) =>
+    publication.projects.includes(project.slug),
+  );
+}
+
 export async function getPublicationBySlug(slug: string) {
   return findBySlug(await getPublications(), slug);
 }
@@ -120,9 +137,8 @@ async function getCollectionEntries(
       const data = parsed.data as Frontmatter;
       const assetDir = path.dirname(filePath);
       const dateValue = dateValueOf(data.date) ?? dateValueOf(data.publishDate);
-      const authors = stringArray(data.authors).map(
-        (author) => authorMap.get(author) ?? author,
-      );
+      const authorKeys = stringArray(data.authors);
+      const authors = authorKeys.map((author) => authorMap.get(author) ?? author);
       const featuredAssetUrl =
         (await findSpecificAsset(assetDir, /^featured\.(png|jpe?g|webp|svg)$/i)) ??
         (await findSpecificAsset(assetDir, /^(logo|process_diagram)\.(png|jpe?g|webp|svg)$/i));
@@ -135,6 +151,7 @@ async function getCollectionEntries(
           stringValue(data.summary) ??
           stringValue(data.abstract) ??
           stringValue(data.subtitle),
+        abstract: stringValue(data.abstract),
         subtitle: stringValue(data.subtitle),
         role: stringValue(data.role),
         outcome: stringValue(data.outcome),
@@ -146,6 +163,10 @@ async function getCollectionEntries(
         featured: booleanValue(data.featured),
         featuredAssetUrl,
         authors,
+        isFirstAuthor: authorKeys[0] === siteAuthorSlug,
+        award: readAward(data),
+        doi: stringValue(data.doi) || undefined,
+        bibtex: await readBibtex(assetDir),
         tags: stringArray(data.tags),
         publication: stringValue(data.publication),
         publicationShort: stringValue(data.publication_short),
@@ -161,6 +182,16 @@ async function getCollectionEntries(
     const leftTime = left.date?.getTime() ?? 0;
     return rightTime - leftTime;
   });
+}
+
+function readAward(data: Frontmatter) {
+  const title = stringValue(data.award);
+  return title ? { title, url: stringValue(data.award_url) } : undefined;
+}
+
+async function readBibtex(assetDir: string) {
+  const filePath = path.join(assetDir, "cite.bib");
+  return existsSync(filePath) ? (await fs.readFile(filePath, "utf8")).trim() : undefined;
 }
 
 async function parseMarkdownFile(filePath: string) {
@@ -203,8 +234,10 @@ function normalizeMarkdown(markdown: string, assetDir?: string) {
 }
 
 function buildLinks(data: Frontmatter, assetDir: string) {
+  const doi = stringValue(data.doi);
   const candidates: Array<[string, string | undefined]> = [
     ["PDF", stringValue(data.url_pdf)],
+    ["DOI", doi ? `https://doi.org/${doi}` : undefined],
     ["Code", stringValue(data.url_code)],
     ["Dataset", stringValue(data.url_dataset)],
     ["Poster", stringValue(data.url_poster)],
@@ -321,6 +354,7 @@ function formatDate(date?: Date) {
 
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -346,6 +380,7 @@ function socialLabel(icon: string) {
     twitter: "Twitter",
     instagram: "Instagram",
     "graduation-cap": "Scholar",
+    dblp: "DBLP",
     github: "GitHub",
     linkedin: "LinkedIn",
   };
