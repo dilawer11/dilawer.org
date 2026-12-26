@@ -1,6 +1,33 @@
 1:"$Sreact.fragment"
-2:I[98491,["/_next/static/chunks/0yiep5o2bq0xo.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/02hufb7yr942p.js"],"LegacyRedirect"]
-3:I[97367,["/_next/static/chunks/0yiep5o2bq0xo.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
-4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"to":"/publications/pets22-iot-fingerprinting/","title":"Analyzing the Feasibility and Generalizability of Fingerprinting Internet of Things Devices"}],[["$","script","script-0",{"src":"/_next/static/chunks/02hufb7yr942p.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"5NxoI00K4mdOhbRdZVDWd"}
-5:null
+2:"/_next/static/chunks/1zr7mfvf0udqm.js"
+3:I[48303,["$2"],"SiteHeader"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+7:I[14950,["$2"],"ScrollReveal"]
+10:"/_next/static/chunks/1wk4xlefpu-4v.js"
+11:I[98491,["$2","$10"],"LegacyRedirect"]
+12:I[97367,["$2"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2"],"$18"]
+1a:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/0ge06q4jlrb48.css","style"]
+9:X
+c:X
+c:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L11",null,{"to":"/publications/pets22-iot-fingerprinting/","title":"Analyzing the Feasibility and Generalizability of Fingerprinting Internet of Things Devices"}],[["$","script","script-0",{"src":"/_next/static/chunks/1wk4xlefpu-4v.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
+d:[["children",{"s":{"n":"slug","t":"d","k":"pets22-iot-fingerprinting","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@e","v":"$c","s":"$9"},"c":"$Qf"}]]
+a:[["children",{"s":"publication","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0ge06q4jlrb48.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1zr7mfvf0udqm.js","async":true}]],["$","html",null,{"lang":"en","className":"_34yNDG_variable ChPWvq_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n              (function () {\n                try {\n                  var storedTheme = window.localStorage.getItem(\"theme\");\n                  var theme = storedTheme === \"light\" || storedTheme === \"dark\"\n                    ? storedTheme\n                    : (window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\");\n                  document.documentElement.dataset.theme = theme;\n                } catch (error) {}\n              })();\n            "}}]}],["$","body",null,{"children":[["$","$L3",null,{}],["$","main",null,{"className":"site-shell","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","section",null,{"className":"section-card detail-shell","children":["$","div",null,{"className":"detail-header","children":[["$","p",null,{"className":"eyebrow","children":"404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"section-copy","children":"This route has not been migrated yet, or the content slug does not exist."}],["$","$L6",null,{"href":"/","className":"button button-primary","children":"Return home"}]]}]}],[]]}]}],["$","footer",null,{"className":"site-footer","children":["$","p",null,{"className":"footer-copy","children":["Copyright © ",2026," Dilawer Ahmed. All rights reserved."]}]}],["$","$L7",null,{}]]}]]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Dilawer Ahmed"}],["$","meta","1",{"name":"robots","content":"noindex, follow"}],["$","link","2",{"rel":"icon","href":"/icon.png?icon.0m-i5ydittbit.png","sizes":"230x241","type":"image/png"}],["$","$L1a","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"4KOlVSLZnGJQ73vmtAZax"}
+14:null
+9:300
+1c:true
+9:C
+e:"$undefined"
+b:"$undefined"
+8:"$undefined"
+1b:"$undefined"
+15:"$undefined"
