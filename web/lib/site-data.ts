@@ -5,6 +5,8 @@ type HeroData = {
   ctaUrl: string;
   ctaAltLabel: string;
   ctaAltUrl: string;
+  cvLabel: string;
+  cvUrl: string;
   ctaNote: string;
 };
 
@@ -73,6 +75,8 @@ export const siteData: SiteData = {
       ctaUrl: "/publications/",
       ctaAltLabel: "View Resume",
       ctaAltUrl: "/uploads/resume.pdf",
+      cvLabel: "View CV",
+      cvUrl: "/uploads/cv.pdf",
       ctaNote: "PhD in Computer Science · Security, Privacy, IoT, and Systems",
     },
     impact: [

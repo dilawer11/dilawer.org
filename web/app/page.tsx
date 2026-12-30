@@ -53,6 +53,9 @@ export default async function Home() {
           <a className="button button-secondary" href={hero.ctaAltUrl}>
             {hero.ctaAltLabel}
           </a>
+          <a className="button button-secondary" href={hero.cvUrl}>
+            {hero.cvLabel}
+          </a>
         </div>
       </section>
 

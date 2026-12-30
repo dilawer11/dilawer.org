@@ -45,9 +45,9 @@ url_code: 'https://github.com/dilawer11/va-fingerprinting'
 url_dataset: 'https://privacy-datahub.csc.ncsu.edu/publication/ahmed-usenix-2023/'
 url_poster: ''
 url_project: ''
-url_slides: ''
+url_slides: 'https://www.usenix.org/system/files/sec23_slides_ahmed_0.pdf'
 url_source: 'https://dblp.org/rec/conf/uss/AhmedS023.html'
-url_video: ''
+url_video: 'https://www.youtube.com/watch?v=MtuQv0JvoTI'
 projects:
   - voice-assistant-security
 slides: ''
